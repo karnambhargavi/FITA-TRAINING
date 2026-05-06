@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Advanced Demo</title>
+
+<style>
+
+/* ================= GENERAL ================= */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+/* Decorative line before headings */
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 40px;
+  height: 3px;
+  background: black;
+  margin-right: 10px;
+}
+
+/* ================= HEADER (Sticky) ================= */
+header {
+  position: sticky;
+  top: 0;
+  background: #333;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+/* ================= BOXES ================= */
+.container {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+}
+
+.box {
+  width: 100px;
+  height: 100px;
+  background: rgb(230, 173, 219);
+  text-align: center;
+  line-height: 100px;
+}
+
+/* Position types */
+.static { position: static; }
+.relative { position: relative; top: 20px; left: 30px; background: lightgreen; }
+.absolute-container { position: relative; }
+.absolute {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: orange;
+}
+.fixed {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: red;
+  color: white;
+  padding: 10px;
+}
+
+/* Sticky box */
+.sticky {
+  position: sticky;
+  top: 0;
+  background: purple;
+  color: white;
+}
+
+/* ================= SEARCH BAR ================= */
+.search-box {
+  position: relative;
+  width: 300px;
+  margin: 20px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px;
+}
+
+.search-box span {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+}
+
+/* ================= TOOLTIP ================= */
+.tooltip {
+  position: relative;
+  cursor: pointer;
+}
+
+.tooltip:hover::after {
+  content: "This is a tooltip!";
+  position: absolute;
+  background: black;
+  color: white;
+  padding: 5px;
+  top: 20px;
+  left: 0;
+}
+
+/* ================= CUSTOM BULLET ================= */
+ul li::before {
+  content: "✔";
+  color: green;
+}
+ul{
+  list-style: none;
+}
+
+/* ================= IMAGE OVERLAY ================= */
+.image-box {
+  position: relative;
+  width: 300px;
+}
+
+.image-box img {
+  width: 100%;
+}
+
+.image-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+}
+
+/* ================= BUTTON HOVER EFFECT ================= */
+.btn {
+  position: relative;
+  padding: 10px 20px;
+  background: black;
+  color: white;
+  border: none;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  left: -100%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: red;
+  transition: 0.4s;
+}
+
+.btn:hover::before {
+  left: 0;
+}
+
+/* ================= KEYFRAME ANIMATION ================= */
+@keyframes moveBox {
+  from { transform: translateX(0); }
+  to { transform: translateX(200px); }
+}
+
+.animate-box {
+  width: 100px;
+  height: 100px;
+  background: blue;
+  animation: moveBox 2s infinite alternate;
+}
+
+/* ================= LOADING SPINNER ================= */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 5px solid lightgray;
+  border-top: 5px solid black;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ================= BUTTON COLOR HOVER ================= */
+.color-btn {
+  padding: 10px;
+  background: teal;
+  color: white;
+  border: none;
+  transition: 0.3s;
+}
+
+.color-btn:hover {
+  background: orange;
+}
+
+/* ================= IMAGE ANIMATION ================= */
+.bounce {
+  width: 100px;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  to { transform: translateY(-20px); }
+}
+
+/* Rotate image */
+.rotate:hover {
+  transform: rotate(45deg);
+  transition: 0.5s;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Sticky Header</header>
+
+<h2>Position Boxes</h2>
+<div class="container">
+  <div class="box static">Static</div>
+  <div class="box relative">Relative</div>
+
+  <div class="absolute-container">
+    <div class="box absolute">Absolute</div>
+  </div>
+
+  <div class="box sticky">Sticky</div>
+</div>
+
+<!-- Fixed Button -->
+<button class="fixed">Fixed Button</button>
+
+<h2>Search Bar</h2>
+<div class="search-box">
+  <input type="text" placeholder="Search...">
+  <span>🔍</span>
+</div>
+
+<h2>Tooltip</h2>
+<p>Hover this <span class="tooltip">word</span></p>
+
+<h2>Custom List</h2>
+<ul>
+  <li>Item One</li>
+  <li>Item Two</li>
+</ul>
+
+<h2>Image Overlay</h2>
+<div class="image-box">
+  <img src="IMG2/downloadnobitha.jpg" alt="Overlay">
+</div>
+
+<h2>Button Animation</h2>
+<button class="btn">Hover Me</button>
+
+<h2>Move Animation</h2>
+<div class="animate-box"></div>
+
+<h2>Spinner</h2>
+<div class="spinner"></div>
+
+<h2>Hover Color Button</h2>
+<button class="color-btn">Hover Me</button>
+
+<h2>Image Animations</h2>
+<img src="IMG2/doracake.png" alt="Bouncing" class="bounce">
+<img src="IMG2/flyingdoremon.png" alt="rotating" class="rotate">
+
+</body>
+</html>
